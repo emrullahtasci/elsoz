@@ -1,0 +1,10 @@
+opencv-python
+mediapipe==0.10.21
+numpy<2
+pillow
+pyttsx3
+pandas
+matplotlib
+seaborn
+scikit-learn
+ipykernel

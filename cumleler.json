@@ -1,0 +1,39 @@
+{
+  "sabit": {
+    "basparmak_yukari": "Evet.",
+    "basparmak_asagi": "Hayır.",
+    "acil": "Acil yardım lazım! Lütfen 112'yi arayın."
+  },
+  "modlar": {
+    "genel": {
+      "acik_avuc": "Merhaba, konuşamıyorum. Yazarak ya da işaretle anlaşabilir miyiz?",
+      "isaret": "Yardım eder misiniz?",
+      "zafer": "Teşekkür ederim.",
+      "yumruk": "Bir dakika bekler misiniz?"
+    },
+    "eczane": {
+      "acik_avuc": "Merhaba, konuşamıyorum. Reçetemi verebilir miyim?",
+      "isaret": "Kullanım şeklini yazabilir misiniz?",
+      "zafer": "Teşekkür ederim, iyi günler.",
+      "yumruk": "Bir dakika, telefonumdan göstereceğim."
+    },
+    "market": {
+      "acik_avuc": "Merhaba, konuşamıyorum. Yardımcı olabilir misiniz?",
+      "isaret": "Bunun fiyatı ne kadar?",
+      "zafer": "Kartla ödeyeceğim.",
+      "yumruk": "Poşet istiyorum."
+    },
+    "taksi": {
+      "acik_avuc": "Merhaba, konuşamıyorum. Adresi telefonda göstereceğim.",
+      "isaret": "Burada durabilir misiniz?",
+      "zafer": "Teşekkür ederim, ücret ne kadar?",
+      "yumruk": "Biraz yavaş gider misiniz?"
+    },
+    "hastane": {
+      "acik_avuc": "Merhaba, konuşamıyorum. Randevum var.",
+      "isaret": "Nereye gitmeliyim, gösterebilir misiniz?",
+      "zafer": "Teşekkür ederim.",
+      "yumruk": "Refakatçim geliyor, bekler misiniz?"
+    }
+  }
+}
