@@ -4,3 +4,4 @@ __pycache__/
 .DS_Store
 elsoz_log.csv
 *.mp4
+elsoz_log_eski.csv

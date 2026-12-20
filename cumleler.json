@@ -1,39 +1,32 @@
 {
-  "sabit": {
-    "basparmak_yukari": "Evet.",
-    "basparmak_asagi": "Hayır.",
-    "acil": "Acil yardım lazım! Lütfen 112'yi arayın."
-  },
-  "modlar": {
-    "genel": {
-      "acik_avuc": "Merhaba, konuşamıyorum. Yazarak ya da işaretle anlaşabilir miyiz?",
-      "isaret": "Yardım eder misiniz?",
-      "zafer": "Teşekkür ederim.",
-      "yumruk": "Bir dakika bekler misiniz?"
-    },
-    "eczane": {
-      "acik_avuc": "Merhaba, konuşamıyorum. Reçetemi verebilir miyim?",
-      "isaret": "Kullanım şeklini yazabilir misiniz?",
-      "zafer": "Teşekkür ederim, iyi günler.",
-      "yumruk": "Bir dakika, telefonumdan göstereceğim."
-    },
-    "market": {
-      "acik_avuc": "Merhaba, konuşamıyorum. Yardımcı olabilir misiniz?",
-      "isaret": "Bunun fiyatı ne kadar?",
-      "zafer": "Kartla ödeyeceğim.",
-      "yumruk": "Poşet istiyorum."
-    },
-    "taksi": {
-      "acik_avuc": "Merhaba, konuşamıyorum. Adresi telefonda göstereceğim.",
-      "isaret": "Burada durabilir misiniz?",
-      "zafer": "Teşekkür ederim, ücret ne kadar?",
-      "yumruk": "Biraz yavaş gider misiniz?"
-    },
-    "hastane": {
-      "acik_avuc": "Merhaba, konuşamıyorum. Randevum var.",
-      "isaret": "Nereye gitmeliyim, gösterebilir misiniz?",
-      "zafer": "Teşekkür ederim.",
-      "yumruk": "Refakatçim geliyor, bekler misiniz?"
-    }
-  }
+  "basparmak_yukari": "Evet.",
+  "basparmak_asagi": "Hayır.",
+  "bas_evet": "Evet.",
+  "bas_hayir": "Hayır.",
+  "iki_el_havada": "Acil yardım lazım! Lütfen 112'yi arayın.",
+  "el_bogaz": "Boğazımda bir şey kaldı, yardım et!",
+  "el_sallama": "Bakar mısın? Bir şey söyleyeceğim.",
+  "isaret": "Bir dakika bekler misin?",
+  "acik_avuc": "Dur!",
+  "su_icmek": "Su içmek istiyorum.",
+  "el_agiz": "Acıktım.",
+  "el_burun": "Burada kötü bir koku var.",
+  "el_goz": "Tabletten video izlemek istiyorum.",
+  "iki_goz_kapatma": "Uykum var.",
+  "telefon_kulakta": "Ailemi arar mısın?",
+  "el_kulak": "Seni duyamadım, biraz yüksek konuşur musun?",
+  "el_alin": "Başım ağrıyor.",
+  "el_karin": "Karnım ağrıyor.",
+  "el_sac": "Berbere gitmek istiyorum.",
+  "serce": "Tuvalete gitmem lazım.",
+  "el_kasik": "Tuvalete gitmem lazım.",
+  "yumruk": "Oyun oynamak istiyorum.",
+  "iki_yumruk": "Arabayla gezmek istiyorum.",
+  "iki_el_yanakta": "Uykum geldi.",
+  "esneme": "Uykum geldi.",
+  "goz_kapali": "Yorgunum, dinlenmek istiyorum.",
+  "kas_kalkik": "Anlamadım, tekrar eder misin?",
+  "gulumseme": "Teşekkür ederim.",
+  "mutsuz": "Üzgünüm, canım sıkkın.",
+  "dudak_buzme": "Seni seviyorum."
 }
