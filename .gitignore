@@ -2,6 +2,8 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 .DS_Store
+.vscode/
+.idea/
 elsoz_log.csv
-*.mp4
 elsoz_log_eski.csv
+*.mp4

@@ -1,151 +1,159 @@
 # ElSöz
 
-Konuşma engelli bireylerin temel ihtiyaçlarını yüz ve el hareketleriyle sesli olarak anlatmasını sağlayan görüntü işleme projesi.
+**Konuşma engelli bireylerin temel ihtiyaçlarını yüz ve el hareketleriyle sesli olarak anlatmasını sağlayan görüntü işleme projesi.**
 
-Kamera kullanıcının yüz ve el hareketlerini tanır; ilgili Türkçe cümleyi sesli okur ve ekranda büyük yazıyla gösterir.
+![Python](https://img.shields.io/badge/Python-3.10-3776AB?logo=python&logoColor=white)
+![OpenCV](https://img.shields.io/badge/OpenCV-4.x-5C3EE8?logo=opencv&logoColor=white)
+![MediaPipe](https://img.shields.io/badge/MediaPipe-0.10.21-0097A7)
+![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Windows-lightgrey)
+
+Kamera, kullanıcının başını, yüz ifadesini ve ellerini izler. Tanınan hareketin Türkçe cümlesini **sesli okur** ve ekranda **büyük yazıyla** gösterir. Hareketler herkesin anlayacağı doğal hareketlerdir: başı aşağı sallamak "evet", eli ağıza götürmek "acıktım", iki eli havaya kaldırmak "acil yardım" demektir.
+
+---
 
 ## Problem
 
-Konuşma engelli bir birey evde ve günlük hayatta temel ihtiyaçlarını (acıktım, su, tuvalet, başım ağrıyor, evet/hayır) çevresindekilere hızlıca anlatamıyor. Yazmak yavaş, karşı taraf çoğu zaman işaret dili bilmiyor.
+Konuşma engelli bir birey, evde ve günlük hayatta temel ihtiyaçlarını (acıktım, su, tuvalet, başım ağrıyor, evet/hayır) çevresindekilere hızlıca anlatamaz. Yazmak yavaştır; karşı taraf çoğu zaman işaret dili bilmez. ElSöz, kullanıcının zaten yaptığı doğal hareketleri anlamlı cümlelere çevirir. Karşı tarafın hiçbir şey öğrenmesi gerekmez.
 
 ## Hareketler
 
-Hareketler herkesin anlayacağı doğal hareketlerdir ve ezber gerektirmez. Türkçedeki "cık" (başı yukarı kaldırmak = hayır) de tanınır. Aynı bölgede elin şekli anlamı değiştirir (ağızda el = acıktım, ağızda içmek işareti = su).
+### Baş ve yüz
 
 | Hareket | Cümle |
 |---|---|
-| **Baş** | |
 | Başı aşağı sallamak | Evet. |
 | Başı yukarı kaldırmak ("cık") ya da sağa-sola sallamak | Hayır. |
-| **Yüz** | |
 | Gözleri kapatmak (1 sn) | Yorgunum, dinlenmek istiyorum. |
 | Kaş kaldırmak | Anlamadım, tekrar eder misin? |
 | Gülümsemek | Teşekkür ederim. |
-| Mutsuz yüz (dudak köşeleri aşağı) | Üzgünüm, canım sıkkın. |
+| Dudak köşeleri aşağı (mutsuz yüz) | Üzgünüm, canım sıkkın. |
 | Dudak büzmek | Seni seviyorum. |
 | Esnemek | Uykum geldi. |
-| **El yüzde** | |
+
+### El yüzde
+
+| Hareket | Cümle |
+|---|---|
 | Eli ağıza götürmek | Acıktım. |
 | İçmek işareti ağızda (başparmak ağızda, serçe açık) | Su içmek istiyorum. |
 | Eli buruna götürmek | Burada kötü bir koku var. |
 | Bir gözü göstermek | Tabletten video izlemek istiyorum. |
-| Elle iki gözü birden kapatmak | Uykum var. |
+| Elle iki gözü kapatmak | Uykum var. |
 | Eli alına götürmek | Başım ağrıyor. |
-| Eli karna koymak (avuç açık; kamera karnı görmeli) | Karnım ağrıyor. |
-| Ayakta kasık bölgesini göstermek (işaret parmağı ya da avuç; kamera tüm vücudu görmeli) | Tuvalete gitmem lazım. |
 | Saçları göstermek | Berbere gitmek istiyorum. |
-| Eli boğaza götürmek (boğulma işareti) | Boğazımda bir şey kaldı, yardım et! |
 | Eli kulağa götürmek | Seni duyamadım, biraz yüksek konuşur musun? |
 | Telefon işareti kulakta | Ailemi arar mısın? |
-| **İki el / el hareketi** | |
+| Eli boğaza götürmek | Boğazımda bir şey kaldı, yardım et! |
+| Avucu karna koymak | Karnım ağrıyor. |
+| Ayakta kasık bölgesini göstermek | Tuvalete gitmem lazım. |
+
+### Eller
+
+| Hareket | Cümle |
+|---|---|
 | İki el havada | Acil yardım lazım! Lütfen 112'yi arayın. |
-| İki el birleşik yanakta (uyku) | Uykum geldi. |
-| İki yumruk (direksiyon tutar gibi) | Arabayla gezmek istiyorum. |
 | El sallamak | Bakar mısın? Bir şey söyleyeceğim. |
-| **El şekli** | |
 | İşaret parmağı (1) | Bir dakika bekler misin? |
-| Avuç karşıya, parmaklar yukarı (dur) | Dur! |
+| Avuç karşıya, parmaklar yukarı | Dur! |
 | Başparmak yukarı / aşağı | Evet. / Hayır. |
 | Serçe parmak | Tuvalete gitmem lazım. |
 | Tek yumruk | Oyun oynamak istiyorum. |
+| İki yumruk (direksiyon tutar gibi) | Arabayla gezmek istiyorum. |
+| İki el birleşik yanakta | Uykum geldi. |
 
-Cümleler `cumleler.json` dosyasındadır ve kullanıcının ihtiyacına göre değiştirilebilir. Bir hareketi kapatmak için o satırı silmek yeterlidir.
+Cümleler [`cumleler.json`](cumleler.json) dosyasındadır. Kullanıcının ihtiyacına göre değiştirilebilir; bir hareketi kapatmak için satırını silmek yeterlidir.
 
-## Özellikler
+## Nasıl çalışır?
 
-- **Yanlış tetiklenmeyi önleme:** el hareketi 0.8 sn sabit tutulmadan konuşmaz, iki cümle arasında 2.5 sn bekler
-- **Baş açısı (solvePnP):** genel bir 3B yüz modeli ile ifadelerle oynamayan 7 yüz noktası (burun, göz köşeleri, alın) eşleştirilerek baş eğimi, yönü ve yatması derece olarak hesaplanır; gülümsemek ya da esnemek baş açısını bozmaz
-- **Baş hareketi:** başın normal duruşu otomatik öğrenilir; uzun süre aşağı bakmak (örneğin telefona bakmak) "evet" sayılmaz
-- **Kişiye uyum:** açılışta 2 saniye nötr yüz öğrenilir; göz, kaş ve ağız ifadeleri bu nötr değerlere oranla tanınır (`o` tuşu ile yeniden öğrenilir)
-- **Karanlık ortam:** parlaklık düşükse otomatik CLAHE ön işlemesi
-- **Test modu:** doğruluk ve yanlış tetiklenme ölçümü için kayıt
-
-## Yöntem
-
-```
-Kamera karesi → parlaklık ölçümü → (karanlıksa) CLAHE
-  ├─ MediaPipe Hands (2 el, her birinde 21 nokta) → parmak eklem açıları → el şekli,
-  │    bilek hareketi → el sallama, iki elin konumu → iki el hareketleri
-  └─ MediaPipe Face Mesh (468 yüz noktası)
-       ├─ solvePnP → baş açıları (derece) → baş sallama
-       ├─ göz açıklığı (EAR), kaş yüksekliği, ağız genişliği / açıklığı / köşeleri → nötr yüze göre ifade
-       └─ parmak ucunun ağız/burun/göz/alın/saç/boğaz/kulak/karın/kasık noktalarına uzaklığı + el şekli → eli yüze götürme
-→ karar mantığı (tutma + bekleme süresi) → cümle → ses + ekran
+```mermaid
+flowchart LR
+    A[Kamera karesi] --> B{Karanlık mı?}
+    B -- evet --> C[CLAHE]
+    B -- hayır --> D
+    C --> D[MediaPipe]
+    D --> E[Hands<br/>2 el × 21 nokta]
+    D --> F[Face Mesh<br/>468 nokta]
+    E --> G[El şekli<br/>el sallama<br/>iki el]
+    F --> H[solvePnP<br/>baş açıları]
+    F --> I[Nötr yüze göre<br/>ifadeler]
+    E & F --> J[Eli yüze<br/>götürme]
+    G & H & I & J --> K[Karar mantığı]
+    K --> L[Ses + ekran]
 ```
 
-Notebook'ta ayrıca el bölgesi üzerinde eşikleme (YCrCb ten rengi) ve morfolojik işlemler (opening, closing) gösterilir.
+- **Parmak durumu:** Her parmağın orta eklemindeki açı hesaplanır; 150°'den büyükse parmak açık sayılır. Açı, elin dönmesinden ve kameraya uzaklığından etkilenmez.
+- **Baş açısı:** `cv2.solvePnP`, genel bir 3B yüz modelinin **ifadelerle oynamayan 7 noktasını** (burun, göz köşeleri, alın) görüntüdeki karşılıklarıyla eşleştirir ve eğim, yön ve yatma açılarını derece olarak verir. Gülümsemek ya da esnemek baş açısını bozmaz.
+- **Baş sallama:** Baş normal duruşundan 10°'den fazla inip 1 sn içinde geri dönerse "evet" sayılır. Uzun süre aşağı bakmak (telefona bakmak gibi) hareket sayılmaz.
+- **Kişiye uyum:** Açılışta 2 saniye **nötr yüz** öğrenilir. Göz açıklığı (EAR), kaş yüksekliği ve ağız ölçümleri bu nötr değerlere oranla değerlendirilir; eşikler kişiye uyum sağlar.
+- **Eli yüze götürme:** Parmak uçlarının ağız, burun, göz, alın, saç, kulak, boğaz ve karın noktalarına uzaklığı ölçülür; en yakın bölge seçilir. Aynı bölgede elin şekli anlamı değiştirir (ağızda el "acıktım", ağızda içmek işareti "su").
+- **Yanlış tetiklenmeyi önleme:** Hareket en az 0.8 sn sabit tutulmalı, iki cümle arasında 2.5 sn geçmeli. Emin olunmayan durumda sistem konuşmaz. Sallanan ya da aşağı sarkan el "dur" sayılmaz.
+- **Karanlık ortam:** Ortalama parlaklık düşükse görüntünün L (parlaklık) kanalına CLAHE uygulanır.
 
-## Dosyalar
-
-| Dosya | Açıklama |
-|---|---|
-| `ElSoz.ipynb` | Adım adım yöntem, görsel çıktılar ve değerlendirme |
-| `elsoz_canli.py` | Kamerayla canlı uygulama |
-| `elsoz_core.py` | Ortak fonksiyonlar: ön işleme, el ve yüz hareketi tanıma, karar mantığı |
-| `cumleler.json` | Hareket → cümle eşleşmeleri |
-| `kontrol.py` | Kurulum kontrolü (Python, MediaPipe, kamera, Türkçe ses) |
+Yöntemin adım adım anlatımı ve görsel çıktıları [`ElSoz.ipynb`](ElSoz.ipynb) içindedir.
 
 ## Kurulum
 
-Python 3.10 önerilir (MediaPipe 0.10.21, Python 3.13'te çalışmaz).
+Python **3.10** gerekir (MediaPipe 0.10.21'in el ve yüz modülleri daha yeni sürümlerde yoktur).
 
 ```bash
+git clone https://github.com/emrullahtasci/elsoz.git
+cd elsoz
 conda create --name elsoz python=3.10 -y
 conda activate elsoz
 pip install -r requirements.txt
-python -m ipykernel install --user --name elsoz
+python kontrol.py
 ```
 
-## Çalıştırma
+`kontrol.py`; Python sürümünü, paketleri, kamerayı ve Türkçe sesi kontrol eder, sorun varsa ne yapılacağını söyler.
+
+**Türkçe ses:** macOS'ta sistemin "Yelda" sesi kullanılır (Sistem Ayarları → Erişilebilirlik → Sesli İçerik → Sesleri Yönet → Türkçe). Windows'ta Türkçe konuşma paketi gerekir (Ayarlar → Saat ve dil → Konuşma).
+
+## Kullanım
 
 ```bash
-python kontrol.py
 python elsoz_canli.py
 ```
 
-Açılışta 2 saniye kameraya normal bak (nötr yüz öğreniliyor). Tuşların çalışması için önce kamera penceresine bir kez tıkla.
+Açılışta 2 saniye kameraya normal bakın. Tuşlar için önce kamera penceresine bir kez tıklayın.
 
 | Tuş | İşlev |
 |---|---|
 | `o` | Nötr yüzü yeniden öğren |
 | `c` | CLAHE: otomatik / açık / kapalı |
-| `d` | Ayrıntı satırları: baş eğimi, ağız açıklığı, el-yüz uzaklığı, parmak açıları |
-| `t` | Test modu aç/kapat |
+| `d` | Ayrıntılar: baş açısı, göz/kaş/ağız oranları, el-yüz uzaklığı, parmak açıları |
+| `t` | Test modu |
 | `q` | Çıkış |
 
-**Test modunda** hareketi yapmadan önce beklenen hareketin tuşuna bas: `v`/`x` baş evet/hayır, `g` göz kapalı, `u` kaş kalkık, `l` gülümseme, `7` mutsuz, `p` dudak büzme, `s` esneme, `m` el ağızda, `1` su, `b` el burunda, `4` el gözde, `z` iki gözü kapatma, `f` el alında, `5` el saçta, `8` el boğazda, `9` el karında, `r` kasığı göstermek, `k` el kulakta, `2` telefon, `w` el sallama, `y` işaret (bir dakika), `a` avuç karşıya, `3` serçe, `6` yumruk, `e`/`h` başparmak yukarı/aşağı, `i` iki el havada, `j` eller yanakta, `0` iki yumruk, `n` hareket yok (yanlış tetiklenme testi). Sonuçlar `elsoz_log.csv` dosyasına yazılır ve notebook'un son bölümünde hata matrisiyle değerlendirilir.
+## Değerlendirme
 
-**Türkçe ses:** macOS'ta sistemin "Yelda" sesi, Windows'ta yüklüyse Türkçe konuşma paketi kullanılır (Ayarlar → Saat ve dil → Konuşma).
+**Test modunda** (`t`), hareketi yapmadan önce beklenen hareketin tuşuna basılır. Tuşlar ekranda listelenir; `n` "hareket yapmıyorum" demektir ve yanlış tetiklenmeyi ölçmek için kullanılır. Her tetiklenme `elsoz_log.csv` dosyasına beklenen ve algılanan hareketle birlikte yazılır. Notebook'un son bölümü bu kayıtlardan hata matrisini, doğruluğu, yanlış tetiklenme sayısını ve CLAHE açık/kapalı karşılaştırmasını çıkarır.
 
-## Sonuçlar
+## Proje yapısı
 
-Ölçümler test modu ile alınmıştır (her hareket için 20 deneme).
-
-| Ölçüm | Sonuç |
-|---|---|
-| Genel doğruluk | % … |
-| Baş evet / hayır | % … / % … |
-| El ağızda / su / burunda / gözde / alında / saçta / boğazda / karında / kulakta / telefon | % … / % … / % … / % … / % … / % … / % … / % … / % … / % … |
-| İki el havada / eller yanakta / iki yumruk / el sallama | % … / % … / % … / % … |
-| Bir dakika (1) / avuç karşıya / serçe / yumruk / başparmak | % … / % … / % … / % … / % … |
-| Göz kapama / kaş / gülümseme / mutsuz / dudak büzme / esneme | % … / % … / % … / % … / % … / % … |
-| Karanlıkta doğruluk (CLAHE kapalı / açık) | % … / % … |
-| Yanlış tetiklenme (2 dakika doğal hareket) | … kez |
-| Hareketten sese geçen süre | ~ … sn |
-
-Hata matrisi ve ayrıntılar: `ElSoz.ipynb`, Adım-10.
-
-Demo videosu: …
+```
+elsoz/
+├── elsoz_canli.py     Kamerayla canlı uygulama
+├── elsoz_core.py      Ön işleme, el ve yüz hareketi tanıma, karar mantığı
+├── cumleler.json      Hareket → cümle eşleşmeleri
+├── ElSoz.ipynb        Adım adım yöntem, görsel çıktılar ve değerlendirme
+├── kontrol.py         Kurulum kontrolü
+└── requirements.txt
+```
 
 ## Sınırlılıklar
 
-- Karın ve kasık noktaları yüzden tahmin edilir; laptop kamerası bu bölgeleri görmüyorsa bu hareketler çalışmaz. Kasık hareketi ayakta ve kameradan 2-3 metre uzakta yapılmalıdır; oturan birinin kucağında duran açık eller yanlışlıkla tetikleyebilir.
-- El yüzü kapattığında yüz noktaları kaybolabilir; sistem son yüz ölçümünü 1.5 saniye saklar.
-- Gülümseme gibi doğal ifadeler istemeden tetiklenebilir; gerekirse `cumleler.json`'dan kapatılabilir.
-- Hareketler işaret dili değildir; eşikler kişiye ve kamera açısına göre ayar gerektirebilir (`elsoz_core.py` içindeki ayar değerleri).
+- Hareketler işaret dili değildir. Kural tabanlıdır ve eşikler kişiye ve kamera açısına göre ayar gerektirebilir (`elsoz_core.py` içindeki ayar değerleri).
+- El yüzü kapattığında yüz noktaları kaybolabilir; sistem son yüz ölçümünü 1.5 saniye kullanır.
+- Karın ve kasık noktaları yüzden tahmin edilir; kamera bu bölgeleri görmüyorsa bu hareketler çalışmaz.
+- Gülümseme gibi doğal ifadeler istemeden tetiklenebilir; gerekirse `cumleler.json` üzerinden kapatılabilir.
+- Acil durum hareketleri (iki el havada, el boğazda) yardımcı amaçlıdır, acil durum sistemlerinin yerini tutmaz.
 
 ## Geliştirme fikirleri
 
 - Baş hareketi eşiklerinin de kişiye göre otomatik ayarlanması
 - El ve yüz noktalarıyla eğitilmiş bir sınıflandırıcı (yapay sinir ağı)
 - Karşı tarafın konuşmasını yazıya çeviren iki yönlü sohbet ekranı
+
+---
+
+Emrullah Taşcı · Görüntü İşleme dersi projesi
